@@ -270,13 +270,15 @@ export function Mandala({ className = '' }: { className?: string }) {
 }
 
 /* scalloped section edge */
-export function Scallop({ fill, flip = false, className = '' }: { fill: string; flip?: boolean; className?: string }) {
+/** `split`: a second colour for the right half (where two side-by-side panels follow). */
+export function Scallop({ fill, split, flip = false, className = '' }: { fill: string; split?: string; flip?: boolean; className?: string }) {
   let d = 'M0 60 L0 30 '
   for (let x = 0; x < 1440; x += 40) d += `Q${x + 20} 0 ${x + 40} 30 `
   d += 'L1440 60Z'
   return (
     <svg viewBox="0 0 1440 60" preserveAspectRatio="xMidYMax slice" className={`pointer-events-none absolute left-0 z-20 h-[26px] w-full md:h-[40px] lg:h-[60px] ${className}`} style={flip ? { transform: 'scaleY(-1)' } : undefined}>
-      <path d={d} fill={fill} />
+      {split && <defs><linearGradient id="scallop-split" x1="0" x2="1" y1="0" y2="0"><stop offset=".5" stopColor={fill} /><stop offset=".5" stopColor={split} /></linearGradient></defs>}
+      <path d={d} fill={split ? 'url(#scallop-split)' : fill} />
       {Array.from({ length: 36 }).map((_, i) => <circle key={i} cx={20 + i * 40} cy={20} r={2.4} fill="#C49A48" opacity={0.8} />)}
     </svg>
   )

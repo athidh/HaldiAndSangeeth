@@ -8,8 +8,7 @@ import { SvgDefs } from '@/components/ornaments'
 import Petals from '@/components/Petals'
 import Preloader from '@/sections/Preloader'
 import Hero from '@/sections/Hero'
-import Haldi from '@/sections/Haldi'
-import Sangeeth from '@/sections/Sangeeth'
+import Celebrations from '@/sections/Celebrations'
 import Rsvp from '@/sections/Rsvp'
 import Closing from '@/sections/Closing'
 import { useIsDesktop } from '@/hooks/media'
@@ -67,8 +66,7 @@ export default function App() {
       {started && <Petals scrollVel={scrollVel} mobile={!desktop} />}
       <main className="relative mx-auto w-full overflow-x-clip lg:w-[1440px] lg:min-w-full">
         <Hero started={started} />
-        <Haldi />
-        <Sangeeth />
+        <Celebrations />
         <Rsvp />
         <Closing />
       </main>
