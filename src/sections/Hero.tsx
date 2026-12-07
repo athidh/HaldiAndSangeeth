@@ -4,7 +4,6 @@ import SplitText from '@/components/reactbits/SplitText'
 import BlurText from '@/components/reactbits/BlurText'
 import TiltedCard from '@/components/reactbits/TiltedCard'
 import Magnet from '@/components/reactbits/Magnet'
-import Aurora from '@/components/reactbits/Aurora'
 import { Particles } from '@/components/magicui/particles'
 import { ShimmerButton } from '@/components/magicui/shimmer-button'
 import { MarigoldG, LeafG, Strand, Toran, Scallop } from '@/components/ornaments'
@@ -24,18 +23,12 @@ export default function Hero({ started }: { started: boolean }) {
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
 
   return (
-    <section ref={ref} id="top" className="grain relative overflow-hidden pb-16 lg:min-h-[1100px] lg:pb-0" style={{ background: 'radial-gradient(1200px 700px at 70% 40%,#FFF6CF 0%,rgba(255,246,207,0) 60%),radial-gradient(900px 600px at 10% 90%,#FBE7B0 0%,rgba(251,231,176,0) 60%),linear-gradient(180deg,#FFF9E4 0%,#FDF0C4 100%)' }}>
-      {/* living aurora wash in turmeric tones */}
-      {desktop ? (
-        <InView className="absolute inset-0 opacity-70 mix-blend-multiply">
-          <Aurora colorStops={['#F8E9A1', '#F4D35E', '#F6C9A8']} amplitude={1.1} blend={0.6} speed={0.6} lightMode />
-        </InView>
-      ) : (
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="glow-drift absolute -left-1/3 top-[8%] h-[70vw] w-[90vw] rounded-full bg-[radial-gradient(closest-side,rgba(244,211,94,.75),rgba(244,211,94,0))]" />
-          <div className="glow-drift absolute -right-1/3 top-[45%] h-[80vw] w-[90vw] rounded-full bg-[radial-gradient(closest-side,rgba(246,201,168,.6),rgba(246,201,168,0))] [animation-delay:-7s]" />
-        </div>
-      )}
+    <section ref={ref} id="top" className="grain relative overflow-hidden pb-16 lg:min-h-[1100px] lg:pb-0" style={{ background: '#FBE551' }}>
+      {/* soft drifting light on the #FBE551 yellow (white only, so the yellow stays true) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="glow-drift absolute -left-1/3 top-[8%] h-[70vw] w-[90vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.35),rgba(255,255,255,0))]" />
+        <div className="glow-drift absolute -right-1/3 top-[45%] h-[80vw] w-[90vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.25),rgba(255,255,255,0))] [animation-delay:-7s]" />
+      </div>
       {desktop && <InView><Particles className="absolute inset-0" quantity={140} color="#C49A48" size={0.9} staticity={40} ease={60} /></InView>}
 
       <Toran className="absolute inset-x-0 top-0 z-30" />
@@ -50,7 +43,7 @@ export default function Hero({ started }: { started: boolean }) {
 
       {/* nav */}
       <motion.nav initial={{ opacity: 0, y: -16 }} animate={started ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.4 }} className="relative z-20 mx-9 mt-[86px] flex items-center justify-between md:mx-16 lg:absolute lg:left-[170px] lg:right-[150px] lg:top-[150px] lg:m-0">
-        <div className="font-serif text-[22px] tracking-[.18em] lg:text-[26px]">{EVENT.couple.monogram[0]}<i className="mx-2 font-serif font-light not-italic text-gold">&amp;</i>{EVENT.couple.monogram[1]}</div>
+        <div className="font-serif text-[22px] tracking-[.18em] lg:text-[26px]">{EVENT.couple.monogram[0]}<i className="mx-2 font-serif font-light not-italic text-[#9C7526]">&amp;</i>{EVENT.couple.monogram[1]}</div>
         <a href="#rsvp" className="rounded-full border border-gold/70 bg-ivory/80 px-4 py-2 font-sans text-[10px] uppercase tracking-[.28em] text-[#6c5a45] lg:hidden">Attendance</a>
         <ul className="hidden gap-11 font-sans lg:flex text-[12px] uppercase tracking-[.3em] text-[#6c5a45]">
           {[['Haldi', 'haldi'], ['Sangeeth', 'sangeeth'], ['Attendance', 'rsvp']].map(([l, id], i) => (
@@ -72,7 +65,7 @@ export default function Hero({ started }: { started: boolean }) {
               </div>
             </div>
             <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.9 }} className="mt-4 font-script text-[40px] leading-tight text-saffron md:text-[52px] lg:mt-5 lg:pl-10 lg:text-[60px]">
-              {EVENT.couple.names[0]} <span className="text-gold">&amp;</span> {EVENT.couple.names[1]}
+              {EVENT.couple.names[0]} <span className="text-[#9C7526]">&amp;</span> {EVENT.couple.names[1]}
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-sans text-[11px] uppercase tracking-[.26em] text-[#6c5a45] lg:mt-10 lg:justify-start lg:gap-6 lg:text-[13px] lg:tracking-[.3em]">
               <span>{EVENT.day}</span><span className="h-1.5 w-1.5 rounded-full bg-marigold" />
