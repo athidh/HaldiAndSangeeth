@@ -44,7 +44,7 @@ function TimeBlock({ time, dark = false }: { time: string; dark?: boolean }) {
 
 function HaldiArt() {
   return (
-    <Scaled w={760} h={460} className="relative mx-auto mt-3 [--s:.18] min-[380px]:[--s:.2] md:[--s:.38] lg:mt-6 lg:[--s:.6]">
+    <Scaled w={760} h={460} className="relative z-0 mx-auto mt-3 [--s:.18] min-[380px]:[--s:.2] md:[--s:.38] lg:mt-6 lg:[--s:.6]">
       <div className="relative h-[460px] w-[760px]">
         <div className="absolute left-[105px] top-[-120px] h-[550px] w-[550px] rounded-full" style={{ background: 'radial-gradient(circle at 50% 45%,#FFF6CC 0%,#FBE38A 55%,rgba(251,227,138,0) 72%)' }} />
         <div className="absolute inset-x-0 bottom-0 h-[420px]">
@@ -197,15 +197,15 @@ export default function Celebrations() {
         <motion.article id="haldi" initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.8 }}
           className={`${CARD} ${TOP_ZONE} border border-[#D9B366] text-brown`} style={{ background: HALDI_BG }}>
           <Toran width={480} swags={2} sizeClass="h-[54px] w-full md:h-[86px] lg:h-[140px]" className="absolute inset-x-0 top-0" />
-          <p className="font-sans text-[9px] uppercase tracking-[.26em] text-[#6e5418] md:text-[10px] lg:text-[12px] lg:tracking-[.36em]">
+          <p className="relative z-10 font-sans text-[9px] uppercase tracking-[.26em] text-[#6e5418] md:text-[10px] lg:text-[12px] lg:tracking-[.36em]">
             <span className="hidden md:inline">{EVENT.haldi.label} · </span>Afternoon
           </p>
-          <div className="mt-1 font-serif text-[clamp(34px,10.5vw,46px)] leading-[.95] md:text-[72px] lg:mt-3 lg:text-[118px]">
+          <div className="relative z-10 mt-1 font-serif text-[clamp(34px,10.5vw,46px)] leading-[.95] md:text-[72px] lg:mt-3 lg:text-[118px]">
             <SplitText text="Haldi" tag="h3" splitType="chars" effect="pop" delay={70} duration={0.9} />
           </div>
-          <div className="font-script text-[24px] leading-[1.1] text-saffron md:text-[36px] lg:text-[56px]">Ceremony</div>
+          <div className="relative z-10 font-script text-[24px] leading-[1.1] text-saffron md:text-[36px] lg:text-[56px]">Ceremony</div>
           <HaldiArt />
-          <p className="mt-2 text-[14px] italic leading-[1.3] text-[#4e3f2c] md:text-[17px] lg:mt-4 lg:text-[22px] lg:leading-[1.4]">{EVENT.haldi.desc}</p>
+          <p className="relative z-10 mt-2 text-[14px] italic leading-[1.3] text-[#4e3f2c] md:text-[17px] lg:mt-4 lg:text-[22px] lg:leading-[1.4]">{EVENT.haldi.desc}</p>
           <TimeBlock time={EVENT.haldi.time} />
         </motion.article>
 
