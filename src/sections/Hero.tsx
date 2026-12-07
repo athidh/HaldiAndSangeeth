@@ -131,8 +131,7 @@ export default function Hero({ started }: { started: boolean }) {
         Scroll
         <motion.span className="block h-14 w-px bg-gradient-to-b from-gold to-transparent" animate={{ scaleY: [0.3, 1, 0.3], originY: 0 }} transition={{ duration: 2, repeat: Infinity }} />
       </motion.div>
-      <Scallop fill="#F6D865" className="-bottom-px lg:hidden" />
-      <Scallop fill="#F6D865" split="#2B1742" className="-bottom-px hidden lg:block" />
+      <Scallop fill="#FBEED0" className="-bottom-px" />
     </section>
   )
 }
