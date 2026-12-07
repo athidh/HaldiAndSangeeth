@@ -23,10 +23,18 @@ export default function App() {
   const desktop = useIsDesktop()
 
   const startedRef = useRef(started)
+  const lenisRef = useRef<Lenis | null>(null)
+  // Jump (not glide) to the top. Used while the doors are still closed, so it is never seen.
+  const toTop = () => {
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true })
+    window.scrollTo(0, 0)
+  }
   const updateDock = useRef<() => void>(() => {})
 
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.09, smoothWheel: true })
+    lenisRef.current = lenis
+    if (!startedRef.current) lenis.scrollTo(0, { immediate: true, force: true })
     // The "Mark your attendance" button floats at the bottom from the start, and hides once the
     // attendance (RSVP) section comes up on screen. The RSVP position is measured only on resize,
     // and React re-renders only when the button actually shows or hides.
@@ -53,7 +61,7 @@ export default function App() {
     }
     document.addEventListener('click', anchors)
     window.addEventListener('scroll', update, { passive: true })
-    return () => { window.removeEventListener('scroll', update); cancelAnimationFrame(id); ro.disconnect(); lenis.destroy(); document.removeEventListener('click', anchors) }
+    return () => { window.removeEventListener('scroll', update); cancelAnimationFrame(id); ro.disconnect(); lenis.destroy(); lenisRef.current = null; document.removeEventListener('click', anchors) }
   }, [])
 
   useEffect(() => { startedRef.current = started; updateDock.current() }, [started])
@@ -61,7 +69,7 @@ export default function App() {
   return (
     <ClickSpark sparkColor={['#E99B27', '#F4D35E', '#C49A48']} sparkCount={12} sparkRadius={30} sparkSize={14} shape="star" glow={0.6}>
       <SvgDefs />
-      {!SKIP_INTRO && <Preloader onOpen={() => setStarted(true)} />}
+      {!SKIP_INTRO && <Preloader onTap={toTop} onOpen={() => setStarted(true)} />}
       <ScrollProgress className="z-[60] h-[3px] bg-gradient-to-r from-turmeric via-marigold to-gold" />
       {started && <Petals scrollVel={scrollVel} mobile={!desktop} />}
       <main className="relative mx-auto w-full overflow-x-clip lg:w-[1440px] lg:min-w-full">

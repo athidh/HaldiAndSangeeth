@@ -17,6 +17,10 @@ export const EVENT = {
     time: '3:00 PM – 6:00 PM',
     start: new Date(2026, 11, 11, 15, 0, 0),
     desc: 'A vibrant, joyous afternoon filled with turmeric blessings, laughter, and celebratory colors.',
+    dress: {
+      caption: 'Shades of yellow',
+      colors: [{ name: 'Sunshine yellow', hex: '#FFD700' }, { name: 'Marigold yellow', hex: '#FFC21A' }, { name: 'Lemon yellow', hex: '#FFE85C' }],
+    },
   },
   sangeeth: {
     label: 'Celebration 02',
@@ -24,5 +28,10 @@ export const EVENT = {
     time: '7:00 PM – 10:30 PM',
     start: new Date(2026, 11, 11, 19, 0, 0),
     desc: 'An evening of music, dynamic dance performances, and cheerful festivities under the stars.',
+    // Any colour is welcome; these are suggestions that shine under party lights.
+    dress: {
+      caption: 'Any colour you love',
+      colors: [{ name: 'Fuchsia', hex: '#D6338A' }, { name: 'Purple', hex: '#7A3DB8' }, { name: 'Royal blue', hex: '#2D5BD7' }, { name: 'Emerald', hex: '#11906A' }, { name: 'Black', hex: '#141414' }, { name: 'Gold', hex: '#D9AE55' }],
+    },
   },
 }

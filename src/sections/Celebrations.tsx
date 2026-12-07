@@ -32,11 +32,28 @@ function MapLink() {
   )
 }
 
-function TimeBlock({ time, dark = false }: { time: string; dark?: boolean }) {
+type Dress = { caption: string; colors: readonly { name: string; hex: string }[] }
+
+/** Bottom of each card: dress code (colour swatches) and time. Same shape in both cards, so they line up. */
+function CardFooter({ time, dress, dark = false, showNames = false }: { time: string; dress: Dress; dark?: boolean; showNames?: boolean }) {
+  const label = `font-sans text-[9px] uppercase tracking-[.3em] lg:text-[11px] lg:tracking-[.36em] ${dark ? 'text-[#FFD9A0]/85' : 'text-[#6e5418]'}`
+  const names = dress.colors.map((c) => c.name)
+  const spoken = names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}` : names[0]
   return (
     <div className="relative z-[5] mt-auto pt-4 lg:pt-8">
-      <div className={`mx-auto mb-2 h-px w-10 lg:mb-4 lg:w-16 ${dark ? 'bg-[#FFD9A0]/50' : 'bg-brown/30'}`} />
-      <div className={`font-sans text-[9px] uppercase tracking-[.3em] lg:text-[11px] lg:tracking-[.36em] ${dark ? 'text-[#FFD9A0]/85' : 'text-[#6e5418]'}`}>Time</div>
+      <div className={`mx-auto mb-3 h-px w-10 lg:mb-5 lg:w-16 ${dark ? 'bg-[#FFD9A0]/50' : 'bg-brown/30'}`} />
+      <div className={label}>Dress code</div>
+      <div className="mt-2 flex flex-wrap justify-center gap-1.5 lg:mt-3 lg:gap-2.5" aria-hidden="true">
+        {dress.colors.map((c) => (
+          <span key={c.hex} title={c.name} className={`block h-3.5 w-3.5 rounded-full shadow-[0_2px_5px_rgba(0,0,0,.25)] ring-2 md:h-[18px] md:w-[18px] lg:h-6 lg:w-6 ${dark ? 'ring-[#FFF6DA]/70' : 'ring-white'}`} style={{ background: c.hex }} />
+        ))}
+      </div>
+      <div className="mt-1.5 text-[13px] italic leading-tight md:text-[16px] lg:mt-2.5 lg:text-[20px]">
+        {dress.caption}
+        <span className={showNames ? 'sr-only lg:hidden' : 'sr-only'}>: {spoken}</span>
+      </div>
+      {showNames && <div className={`mt-1.5 hidden font-sans text-[12px] tracking-[.06em] lg:block ${dark ? 'text-[#FFF6DA]/75' : 'text-brown/70'}`}>{names.join(' · ')}</div>}
+      <div className={`mt-4 lg:mt-6 ${label}`}>Time</div>
       <div className="mt-1 text-[15px] leading-tight tracking-[.02em] md:text-[20px] lg:mt-2 lg:text-[28px]">{time}</div>
     </div>
   )
@@ -206,7 +223,7 @@ export default function Celebrations() {
           <div className="relative z-10 font-script text-[24px] leading-[1.1] text-saffron md:text-[36px] lg:text-[56px]">Ceremony</div>
           <HaldiArt />
           <p className="relative z-10 mt-2 text-[14px] italic leading-[1.3] text-[#4e3f2c] md:text-[17px] lg:mt-4 lg:text-[22px] lg:leading-[1.4]">{EVENT.haldi.desc}</p>
-          <TimeBlock time={EVENT.haldi.time} />
+          <CardFooter time={EVENT.haldi.time} dress={EVENT.haldi.dress} />
         </motion.article>
 
         {/* right: Sangeeth */}
@@ -240,7 +257,7 @@ export default function Celebrations() {
           <div className="relative z-[5] font-script text-[19px] leading-[1.15] text-[#FFC75A] md:text-[30px] lg:text-[46px]">lights, music &amp; dance</div>
           <Equalizer bars={desktop ? 15 : 11} />
           <p className="relative z-[5] mt-3 text-[14px] italic leading-[1.3] text-[#F3E6FF]/90 md:text-[17px] lg:mt-6 lg:text-[22px] lg:leading-[1.4]">{EVENT.sangeeth.desc}</p>
-          <TimeBlock time={EVENT.sangeeth.time} dark />
+          <CardFooter time={EVENT.sangeeth.time} dress={EVENT.sangeeth.dress} dark showNames />
         </motion.article>
       </div>
 

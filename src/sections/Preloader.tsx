@@ -6,12 +6,13 @@ import { Marigold, Toran, Diya } from '@/components/ornaments'
 import { EVENT } from '@/data'
 import { LITE_FX } from '@/lib/utils'
 
-export default function Preloader({ onOpen }: { onOpen: () => void }) {
+export default function Preloader({ onOpen, onTap }: { onOpen: () => void; onTap?: () => void }) {
   const [open, setOpen] = useState(false)
   const [ready, setReady] = useState(false)
-  useEffect(() => { const t = setTimeout(() => setReady(true), 1600); return () => clearTimeout(t) }, [])
+  useEffect(() => { const t = setTimeout(() => setReady(true), 250); return () => clearTimeout(t) }, [])
   useEffect(() => { document.body.style.overflow = open ? '' : 'hidden' }, [open])
-  const go = () => { setOpen(true); setTimeout(onOpen, 300) }
+  // Make sure the page behind the doors is at the top before they swing open
+  const go = () => { onTap?.(); setOpen(true); setTimeout(onOpen, 300) }
 
   return (
     <AnimatePresence>
@@ -47,7 +48,7 @@ export default function Preloader({ onOpen }: { onOpen: () => void }) {
             </div>
             <p className="mt-4 font-script text-[clamp(34px,10vw,60px)] leading-tight text-saffron">{EVENT.couple.names[0]} &amp; {EVENT.couple.names[1]}</p>
             <p className="eyebrow mt-6 leading-[2] text-[#6e5418]">{EVENT.day} · {EVENT.dateShort.join(' · ')} · {EVENT.venue}</p>
-            <motion.div className="mt-12" initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8 }}>
+            <motion.div className="mt-12" initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.45, ease: 'easeOut' }}>
               <ShimmerButton onClick={go} background="linear-gradient(110deg,#A97B2C,#D9AE55,#A97B2C)" shimmerColor="#FFF6D6" className="px-8 py-4 font-sans text-[12px] uppercase tracking-[.3em] text-ivory lg:px-10 lg:py-5 lg:text-[13px] lg:tracking-[.34em] shadow-[0_18px_40px_-18px_rgba(120,80,10,.9)]">
                 Open the invitation
               </ShimmerButton>
