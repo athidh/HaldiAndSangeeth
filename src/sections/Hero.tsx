@@ -23,8 +23,8 @@ export default function Hero({ started }: { started: boolean }) {
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
 
   return (
-    <section ref={ref} id="top" className="grain relative overflow-hidden pb-16 lg:min-h-[1100px] lg:pb-0" style={{ background: '#FBE551' }}>
-      {/* soft drifting light on the #FBE551 yellow (white only, so the yellow stays true) */}
+    <section ref={ref} id="top" className="grain relative overflow-hidden pb-16 lg:min-h-[1100px] lg:pb-0" style={{ background: '#F9D342' }}>
+      {/* soft drifting light on the #F9D342 yellow (white only, so the yellow stays true) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="glow-drift absolute -left-1/3 top-[8%] h-[70vw] w-[90vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.35),rgba(255,255,255,0))]" />
         <div className="glow-drift absolute -right-1/3 top-[45%] h-[80vw] w-[90vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,.25),rgba(255,255,255,0))] [animation-delay:-7s]" />

@@ -22,7 +22,7 @@ export default function Preloader({ onOpen }: { onOpen: () => void }) {
             <motion.div
               key={side}
               className="absolute top-0 h-full w-1/2"
-              style={{ left: side ? '50%' : 0, background: '#FBE551', boxShadow: side ? 'inset 18px 0 40px -20px rgba(120,80,10,.6)' : 'inset -18px 0 40px -20px rgba(120,80,10,.6)' }}
+              style={{ left: side ? '50%' : 0, background: '#F9D342', boxShadow: side ? 'inset 18px 0 40px -20px rgba(120,80,10,.6)' : 'inset -18px 0 40px -20px rgba(120,80,10,.6)' }}
               initial={{ x: 0 }}
               exit={{ x: side ? '102%' : '-102%', rotateY: side ? -25 : 25 }}
               transition={{ duration: 1.5, ease: [0.76, 0, 0.24, 1] }}
