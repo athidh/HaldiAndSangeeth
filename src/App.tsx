@@ -21,7 +21,6 @@ export default function App() {
   const [started, setStarted] = useState(SKIP_INTRO)
   const scrollVel = useRef(0)
   const [showDock, setShowDock] = useState(false)
-  const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const desktop = useIsDesktop()
@@ -29,25 +28,18 @@ export default function App() {
   const startMusic = () => {
     const audio = audioRef.current
     if (!audio) return
-    audio.play().then(() => setPlaying(true)).catch(() => {})
-  }
-
-  const togglePlay = () => {
-    const audio = audioRef.current
-    if (!audio) return
-    if (audio.paused) {
-      audio.play().then(() => setPlaying(true)).catch(() => {})
-    } else {
-      audio.pause()
-      setPlaying(false)
-    }
+    audio.play().catch(() => {})
   }
 
   const toggleMute = () => {
     const audio = audioRef.current
     if (!audio) return
-    audio.muted = !audio.muted
-    setMuted(audio.muted)
+    const nextMuted = !audio.muted
+    audio.muted = nextMuted
+    setMuted(nextMuted)
+    if (!nextMuted && audio.paused) {
+      audio.play().catch(() => {})
+    }
   }
 
   const startedRef = useRef(started)
@@ -100,7 +92,7 @@ export default function App() {
       {!SKIP_INTRO && <Preloader onTap={() => { toTop(); startMusic() }} onOpen={() => setStarted(true)} />}
       <ScrollProgress className="z-[60] h-[3px] bg-gradient-to-r from-turmeric via-marigold to-gold" />
       {started && <Petals scrollVel={scrollVel} mobile={!desktop} />}
-      <MusicPlayer audioRef={audioRef} playing={playing} muted={muted} onTogglePlay={togglePlay} onToggleMute={toggleMute} />
+      <MusicPlayer audioRef={audioRef} muted={muted} onToggleMute={toggleMute} />
       <main className="relative mx-auto w-full overflow-x-clip lg:w-[1440px] lg:min-w-full">
         <Hero started={started} />
         <Celebrations />
